@@ -27,17 +27,6 @@ Twiggy Genie is a full-stack food-ordering platform, remote Streamable HTTP **MC
 
 ---
 
-## Quick Start
-
-```bash
-npm install
-npm run dev      # starts Express + Vite middleware on http://localhost:3000
-```
-
-Set `GEMINI_API_KEY` in your environment (or AI Studio Secrets panel) to power Genie chat replies.
-
----
-
 ## Getting a Test Token (`POST /api/eval/token`)
 
 Automated tests and MCP clients can mint a fresh isolated user token matching the required contract:
@@ -116,4 +105,3 @@ npx tsx scripts/run-evals.ts 25
 | Avg Latency | 1.85 ms |
 | Est. Total Cost (40 intents) | $0.01660 |
 
-*Note: Eval run numbers above are from the deterministic tool & guardrail runner (`scripts/run-evals.ts`) exercising the exact same `executeTool` code path exposed on `/mcp`.*
