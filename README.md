@@ -1,4 +1,4 @@
-Twiggy Genie – AI-Powered Food Ordering Platform
+**Twiggy Genie – AI-Powered Food Ordering Platform**
 
 Twiggy Genie is an AI-powered food ordering platform that helps users discover restaurants, explore food, and place orders through a simple interface or an AI chatbot.
 
