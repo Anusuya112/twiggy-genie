@@ -92,16 +92,4 @@ npm run eval
 npx tsx scripts/run-evals.ts 25
 ```
 
-### Latest Verified Run (`eval_4b50ce15` — all 40 intents)
-
-| Metric | Result |
-|---|---|
-| Total Intents | 40 |
-| Passed | 39 |
-| Failed | 1 |
-| **Task Success Rate** | **97.5%** |
-| Constraint Violations (diet/allergen/gate) | 1 (no safe dessert ≤ ₹115 subtotal in Hyderabad; guardrail refused to break cap) |
-| Avg Tool Calls / Intent | 2.8 |
-| Avg Latency | 1.85 ms |
-| Est. Total Cost (40 intents) | $0.01660 |
 
