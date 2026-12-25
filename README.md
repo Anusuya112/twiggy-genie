@@ -1,6 +1,6 @@
 # Twiggy Genie — AI Food Ordering & Remote MCP Platform
 
-Twiggy Genie is a full-stack food-ordering platform, remote Streamable HTTP **MCP server**, and streaming **AI ordering agent** built on the Twiggy v1 dataset (**120 restaurants `R001`–`R120`**, **3,000 dishes `D0001`–`D3000`**, **6 Indian cities**, **40 eval intents**).
+Twiggy Genie is a full-stack food-ordering platform that allows user to discover restaurants,manage carts and place orders through a AI assistant built on the Twiggy dataset (**120 restaurants `R001`–`R120`**, **3,000 dishes `D0001`–`D3000`**, **6 Indian cities**, **40 eval intents**).
 
 ## Features Implemented
 
