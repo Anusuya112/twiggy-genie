@@ -15,7 +15,9 @@ import type {
 import { CITY_COORDS, normalizeCity } from './data.ts';
 import { normalizeAllergen } from './guardrails.ts';
 
-const PERSIST_DIR = path.resolve(process.cwd(), 'data');
+const PERSIST_DIR = process.env.VERCEL
+  ? path.resolve('/tmp', 'twiggy-data')
+  : path.resolve(process.cwd(), 'data');
 const PERSIST_FILE = path.resolve(PERSIST_DIR, 'store.json');
 
 interface PersistedShape {
@@ -63,6 +65,10 @@ class Store {
   }
 
   private scheduleSave(): void {
+    if (process.env.VERCEL) {
+      this.persistNow();
+      return;
+    }
     if (this.saveTimer) return;
     this.saveTimer = setTimeout(() => {
       this.saveTimer = null;

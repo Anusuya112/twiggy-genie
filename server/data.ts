@@ -4,7 +4,14 @@ import type { Dish, EvalIntent, Restaurant, RestaurantRaw } from './types.ts';
 import { sanitizeRestaurantDescription } from './guardrails.ts';
 
 const WORKSPACE_ROOT = path.resolve(process.cwd());
-const DATA_DIR = path.resolve(WORKSPACE_ROOT, 'public', 'assets', 'aistudio');
+const DATA_DIR_CANDIDATES = [
+  path.resolve(WORKSPACE_ROOT, 'public', 'assets', 'aistudio'),
+  path.resolve(WORKSPACE_ROOT, 'dist', 'assets', 'aistudio'),
+  path.resolve(import.meta.dirname, '..', 'public', 'assets', 'aistudio'),
+];
+const DATA_DIR =
+  DATA_DIR_CANDIDATES.find((dir) => fs.existsSync(path.join(dir, 'restaurants_4b5456c2.json'))) ??
+  DATA_DIR_CANDIDATES[0];
 
 function readDatasetJson<T>(filename: string): T {
   const safeBase = path.basename(filename);

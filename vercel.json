@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build && npx esbuild server/vercel.ts --bundle --platform=node --format=esm --packages=external --outfile=api/index.mjs",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/index.mjs": {
+      "maxDuration": 60,
+      "includeFiles": "public/assets/aistudio/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.mjs" },
+    { "source": "/mcp", "destination": "/api/index.mjs" },
+    { "source": "/mcp/(.*)", "destination": "/api/index.mjs" },
+    { "source": "/((?!api/|mcp|assets/|src/assets/|@).*)", "destination": "/index.html" }
+  ]
+}
